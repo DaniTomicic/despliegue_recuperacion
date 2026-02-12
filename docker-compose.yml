@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+
+  db:
+    image: mysql:8.0
+    container_name: mysql_db
+    restart: always
+    environment:
+      MYSQL_DATABASE: laravel
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_USER: laravel
+      MYSQL_PASSWORD: secret
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - recu_despliegue_dani
+
+  backend:
+    build: ./backend
+    container_name: laravel_backend
+    restart: always
+    ports:
+      - "8000:80"
+    depends_on:
+      - db
+    networks:
+      - recu_despliegue_dani
+
+  frontend:
+    build: ./front
+    container_name: vue_frontend
+    restart: always
+    ports:
+      - "3000:80"
+    networks:
+      - recu_despliegue_dani
+
+volumes:
+  mysql_data:
+
+networks:
+  recu_despliegue_dani:
